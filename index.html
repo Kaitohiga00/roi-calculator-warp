@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Warp · Annual Plan Savings</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #0B0B0F;
+    --surface: #15151C;
+    --surface-2: #1C1C26;
+    --line: rgba(255, 255, 255, 0.08);
+    --line-strong: rgba(255, 255, 255, 0.14);
+    --text: #F5F5F7;
+    --muted: #9A9AA8;
+    --faint: #65656F;
+    --ig5: #F56040;
+    --ig: linear-gradient(115deg, #515BD4 0%, #833AB4 22%, #C13584 46%, #E1306C 66%, #F56040 84%, #FCAF45 100%);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 20px;
+    position: relative;
+    overflow-x: hidden;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    top: -25%; left: 50%;
+    transform: translateX(-50%);
+    width: 900px; height: 900px;
+    background: radial-gradient(circle, rgba(193, 53, 132, 0.18) 0%, rgba(131, 58, 180, 0.10) 35%, transparent 65%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .app { width: 100%; max-width: 940px; position: relative; z-index: 1; }
+
+  .topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 28px; }
+  .brand { display: flex; align-items: center; gap: 11px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 19px; letter-spacing: -0.02em; }
+  .brand .dot { width: 22px; height: 22px; border-radius: 7px; background: var(--ig); }
+  .eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+
+  .inputs { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; margin-bottom: 22px; }
+  .field { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; transition: border-color 0.18s ease; }
+  .field:focus-within { border-color: var(--line-strong); }
+  .field label { display: block; font-size: 12px; font-weight: 600; letter-spacing: 0.04em; color: var(--muted); margin-bottom: 9px; }
+  .input-wrap { display: flex; align-items: baseline; gap: 4px; }
+  .input-wrap .affix { font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 500; color: var(--faint); }
+  .field input { width: 100%; background: transparent; border: none; outline: none; color: var(--text); font-family: 'Space Grotesk', sans-serif; font-size: 28px; font-weight: 600; letter-spacing: -0.01em; min-width: 0; }
+  .field input::-webkit-outer-spin-button, .field input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .field input[type=number] { -moz-appearance: textfield; }
+  .field .hint { font-size: 11px; color: var(--faint); margin-top: 7px; }
+
+  .hero { background: var(--surface); border: 1px solid var(--line); border-radius: 26px; padding: 44px 40px 40px; text-align: center; position: relative; overflow: hidden; margin-bottom: 16px; }
+  .hero::after { content: ""; position: absolute; inset: 0; border-radius: 26px; padding: 1px; background: var(--ig); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; opacity: 0.5; pointer-events: none; }
+  .hero-label { font-size: 14px; font-weight: 600; letter-spacing: 0.02em; color: var(--muted); margin-bottom: 14px; }
+  .hero-number { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(56px, 13vw, 116px); line-height: 0.95; letter-spacing: -0.035em; background: var(--ig); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; display: inline-block; }
+  .hero-suffix { font-size: 15px; font-weight: 500; color: var(--muted); margin-top: 8px; }
+  .hero-monthly { display: inline-flex; align-items: baseline; gap: 7px; margin-top: 22px; padding: 9px 18px; border-radius: 999px; border: 1px solid var(--line-strong); font-size: 15px; color: var(--text); }
+  .hero-monthly strong { font-family: 'Space Grotesk', sans-serif; font-weight: 600; }
+  .hero-monthly .plus { color: var(--ig5); font-weight: 700; }
+
+  .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .col { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 22px 24px; }
+  .col.annual { border-color: transparent; background: linear-gradient(var(--surface), var(--surface)) padding-box, var(--ig) border-box; border: 1px solid transparent; }
+  .col-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+  .col-title { font-size: 14px; font-weight: 600; color: var(--muted); }
+  .tag { font-size: 11px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; }
+  .tag.now { background: var(--surface-2); color: var(--faint); }
+  .tag.save { background: var(--ig); color: #fff; }
+  .row { display: flex; align-items: baseline; justify-content: space-between; padding: 7px 0; }
+  .row + .row { border-top: 1px solid var(--line); }
+  .row .k { font-size: 13px; color: var(--muted); }
+  .row .v { font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 600; letter-spacing: -0.01em; }
+  .col.annual .row .v { color: var(--text); }
+  .col .row .v.strike { color: var(--faint); position: relative; }
+
+  .footnote { margin-top: 22px; text-align: center; font-size: 12px; color: var(--faint); }
+
+  @media (max-width: 720px) {
+    .inputs { grid-template-columns: 1fr; }
+    .compare { grid-template-columns: 1fr; }
+    .hero { padding: 36px 24px 32px; }
+    .topbar { flex-direction: column; gap: 12px; align-items: flex-start; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+  <div class="app">
+    <div class="topbar">
+      <div class="brand"><span class="dot"></span>Warp</div>
+      <div class="eyebrow">Annual plan savings</div>
+    </div>
+
+    <div class="inputs">
+      <div class="field">
+        <label for="seats">Users</label>
+        <div class="input-wrap"><input id="seats" type="number" min="1" step="1" value="100" inputmode="numeric" /></div>
+        <div class="hint">Billable users</div>
+      </div>
+      <div class="field">
+        <label for="pepm">Current price / user / mo</label>
+        <div class="input-wrap"><span class="affix">$</span><input id="pepm" type="number" min="0" step="0.01" value="20" inputmode="decimal" /></div>
+        <div class="hint">What you pay today, billed monthly</div>
+      </div>
+      <div class="field">
+        <label for="discount">Annual discount</label>
+        <div class="input-wrap"><input id="discount" type="number" min="0" max="100" step="1" value="20" inputmode="numeric" /><span class="affix">%</span></div>
+        <div class="hint">Adjust per customer</div>
+      </div>
+    </div>
+
+    <div class="hero">
+      <div class="hero-label">Staying on monthly costs you an extra</div>
+      <div class="hero-number" id="annualSavings">$0</div>
+      <div class="hero-suffix">every year you don't switch</div>
+      <div class="hero-monthly"><span class="plus">+</span><strong id="monthlySavings">$0</strong><span>back every month</span></div>
+    </div>
+
+    <div class="compare">
+      <div class="col">
+        <div class="col-head"><span class="col-title">Paying monthly</span><span class="tag now">Today</span></div>
+        <div class="row"><span class="k">Per month</span><span class="v strike" id="monthlyNow">$0</span></div>
+        <div class="row"><span class="k">Per year</span><span class="v strike" id="annualNow">$0</span></div>
+      </div>
+      <div class="col annual">
+        <div class="col-head"><span class="col-title">On annual</span><span class="tag save" id="saveTag">Save 20%</span></div>
+        <div class="row"><span class="k">Per month</span><span class="v" id="monthlyAnnual">$0</span></div>
+        <div class="row"><span class="k">Per year</span><span class="v" id="annualAnnual">$0</span></div>
+      </div>
+    </div>
+
+    <div class="footnote">Discounted rate: <span id="newPepm">$0</span> / user / mo on an annual commitment.</div>
+  </div>
+
+<script>
+  const $ = (id) => document.getElementById(id);
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fmt = (n) => '$' + Math.round(n).toLocaleString('en-US');
+  const fmtCents = (n) => '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+  const animators = {};
+  function animateTo(el, target, formatter) {
+    if (reduceMotion) { el.textContent = formatter(target); return; }
+    if (animators[el.id]) cancelAnimationFrame(animators[el.id].raf);
+    const start = animators[el.id]?.current ?? 0;
+    const t0 = performance.now();
+    const dur = 520;
+    const step = (now) => {
+      const p = Math.min((now - t0) / dur, 1);
+      const eased = 1 - Math.pow(1 - p, 3);
+      const cur = start + (target - start) * eased;
+      el.textContent = formatter(cur);
+      if (p < 1) { animators[el.id] = { current: cur, raf: requestAnimationFrame(step) }; }
+      else { animators[el.id] = { current: target }; }
+    };
+    animators[el.id] = { current: start };
+    animators[el.id].raf = requestAnimationFrame(step);
+  }
+
+  function calc() {
+    const seats = Math.max(0, parseFloat($('seats').value) || 0);
+    const pepm = Math.max(0, parseFloat($('pepm').value) || 0);
+    let disc = parseFloat($('discount').value);
+    if (isNaN(disc)) disc = 0;
+    disc = Math.min(100, Math.max(0, disc)) / 100;
+
+    const monthlyNow = seats * pepm;
+    const annualNow = monthlyNow * 12;
+    const newPepm = pepm * (1 - disc);
+    const monthlyAnnual = seats * newPepm;
+    const annualAnnual = monthlyAnnual * 12;
+    const monthlySavings = monthlyNow - monthlyAnnual;
+    const annualSavings = annualNow - annualAnnual;
+
+    animateTo($('annualSavings'), annualSavings, fmt);
+    animateTo($('monthlySavings'), monthlySavings, fmt);
+    $('monthlyNow').textContent = fmt(monthlyNow);
+    $('annualNow').textContent = fmt(annualNow);
+    $('monthlyAnnual').textContent = fmt(monthlyAnnual);
+    $('annualAnnual').textContent = fmt(annualAnnual);
+    $('newPepm').textContent = fmtCents(newPepm);
+    $('saveTag').textContent = 'Save ' + Math.round(disc * 100) + '%';
+  }
+
+  ['seats', 'pepm', 'discount'].forEach((id) => $(id).addEventListener('input', calc));
+  calc();
+</script>
+</body>
+</html>
